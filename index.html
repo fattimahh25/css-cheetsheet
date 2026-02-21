@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Cheat Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070810;
+      --bg-secondary: #0c0e18;
+      --fg: #e8e8f0;
+      --muted: #5a5d7a;
+      --accent: #00d4ff;
+      --accent-secondary: #7b61ff;
+      --accent-dim: rgba(0, 212, 255, 0.1);
+      --card: #0f1120;
+      --border: #1a1d30;
+      --code-property: #00d4ff;
+      --code-value: #7b61ff;
+      --code-unit: #ff7eb3;
+      --code-selector: #98d89a;
+      --code-comment: #4a4d6a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+      background-size: 55px 55px;
+      animation: gridMove 22s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(55px, 55px); }
+    }
+
+    .gradient-orbs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(0, 212, 255, 0.15);
+      top: 10%;
+      left: 20%;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(123, 97, 255, 0.12);
+      bottom: 20%;
+      right: 15%;
+      animation-delay: -3s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .code-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.2;
+      animation: floatUp 20s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .title-container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: clamp(4.5rem, 16vw, 11rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.8;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 50%, var(--accent) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--muted);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .code-preview {
+      margin-top: 3rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      max-width: 90vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .code-preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .code-dots {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .code-dots span:nth-child(1) { background: #ff5f56; }
+    .code-dots span:nth-child(2) { background: #ffbd2e; }
+    .code-dots span:nth-child(3) { background: #27ca40; }
+
+    .code-content {
+      margin-top: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.7rem, 2vw, 0.85rem);
+      line-height: 1.9;
+    }
+
+    .selector { color: var(--code-selector); }
+    .property { color: var(--code-property); }
+    .value { color: var(--code-value); }
+    .unit { color: var(--code-unit); }
+    .comment { color: var(--code-comment); font-style: italic; }
+    .punctuation { color: var(--muted); }
+
+    .swipe-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: bounce 2s ease-in-out infinite;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(12px); }
+    }
+
+    .swipe-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .swipe-arrow {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .swipe-arrow svg {
+      stroke: var(--accent);
+      animation: arrowPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes arrowPulse {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(5px); opacity: 0.5; }
+    }
+
+    .cheatsheet-section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      background: var(--bg-secondary);
+      padding: 4rem 1.5rem;
+      position: relative;
+    }
+
+    .cheatsheet-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .cheatsheet-title {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cheatsheet-subtitle {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .category-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .category-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0, 212, 255, 0.1);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .category-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .snippet {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+      margin-bottom: 0.625rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      position: relative;
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .snippet:hover {
+      background: rgba(0, 212, 255, 0.05);
+      border-left-color: var(--accent);
+    }
+
+    .snippet-description {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      z-index: 100;
+      transition: width 0.1s ease;
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--muted);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    .nav-dot.active {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .nav-dot:hover {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-dots {
+        right: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="nav-dots" aria-label="Page navigation">
+    <button class="nav-dot active" data-section="hero" aria-label="Go to hero section"></button>
+    <button class="nav-dot" data-section="cheatsheet" aria-label="Go to cheat sheet"></button>
+  </nav>
+
+  <section class="hero-section" id="hero">
+    <div class="grid-bg"></div>
+    <div class="gradient-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+    <div class="code-particles" id="particles"></div>
+
+    <div class="title-container">
+      <h1 class="main-title">CSS</h1>
+      <p class="subtitle mono">Cheat Sheet</p>
+
+      <div class="code-preview" role="img" aria-label="CSS code example">
+        <div class="code-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="code-content">
+          <span class="selector">.container</span> <span class="punctuation">{</span><br>
+          <span class="property">&nbsp;&nbsp;display</span><span class="punctuation">:</span> <span class="value">flex</span><span class="punctuation">;</span><br>
+          <span class="property">&nbsp;&nbsp;gap</span><span class="punctuation">:</span> <span class="unit">1</span><span class="value">rem</span><span class="punctuation">;</span><br>
+          <span class="property">&nbsp;&nbsp;justify-content</span><span class="punctuation">:</span> <span class="value">center</span><span class="punctuation">;</span><br>
+          <span class="punctuation">}</span><br><br>
+          <span class="selector">.card</span> <span class="punctuation">{</span><br>
+          <span class="property">&nbsp;&nbsp;border-radius</span><span class="punctuation">:</span> <span class="unit">12</span><span class="value">px</span><span class="punctuation">;</span><br>
+          <span class="property">&nbsp;&nbsp;transition</span><span class="punctuation">:</span> <span class="value">transform</span> <span class="unit">0.3</span><span class="value">s</span> <span class="value">ease</span><span class="punctuation">;</span><br>
+          <span class="comment">&nbsp;&nbsp;/* Beautiful UI */</span><br>
+          <span class="punctuation">}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="swipe-indicator" id="swipeIndicator" role="button" aria-label="Scroll to cheat sheet">
+      <span class="swipe-text">Swipe up for cheat sheet</span>
+      <div class="swipe-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="cheatsheet-section" id="cheatsheet">
+    <header class="cheatsheet-header">
+      <h2 class="cheatsheet-title mono">CSS Cheat Sheet</h2>
+      <p class="cheatsheet-subtitle">Styling essentials for modern web development</p>
+    </header>
+
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <script>
+    const cheatSheetData = [
+      {
+        name: "Flexbox",
+        icon: "flx",
+        snippets: [
+          { desc: "Enable flex container", code: '<span class="property">display</span>: <span class="value">flex</span>;' },
+          { desc: "Horizontal alignment", code: '<span class="property">justify-content</span>: <span class="value">center</span> | space-between;' },
+          { desc: "Vertical alignment", code: '<span class="property">align-items</span>: <span class="value">center</span> | flex-start;' },
+          { desc: "Flex direction", code: '<span class="property">flex-direction</span>: <span class="value">row</span> | column;' },
+          { desc: "Flex wrap", code: '<span class="property">flex-wrap</span>: <span class="value">wrap</span>;' }
+        ]
+      },
+      {
+        name: "Grid",
+        icon: "grd",
+        snippets: [
+          { desc: "Enable grid container", code: '<span class="property">display</span>: <span class="value">grid</span>;' },
+          { desc: "Define columns", code: '<span class="property">grid-template-columns</span>: <span class="value">repeat(3, 1fr)</span>;' },
+          { desc: "Define rows", code: '<span class="property">grid-template-rows</span>: <span class="unit">auto</span> <span class="unit">1</span><span class="value">fr</span>;' },
+          { desc: "Gap between items", code: '<span class="property">gap</span>: <span class="unit">1</span><span class="value">rem</span>;' },
+          { desc: "Span columns", code: '<span class="property">grid-column</span>: <span class="value">span 2</span>;' }
+        ]
+      },
+      {
+        name: "Box Model",
+        icon: "box",
+        snippets: [
+          { desc: "Margin shorthand", code: '<span class="property">margin</span>: <span class="unit">10</span><span class="value">px</span> <span class="unit">20</span><span class="value">px</span>;' },
+          { desc: "Padding shorthand", code: '<span class="property">padding</span>: <span class="unit">1</span><span class="value">rem</span>;' },
+          { desc: "Border", code: '<span class="property">border</span>: <span class="unit">1</span><span class="value">px</span> solid <span class="value">#333</span>;' },
+          { desc: "Border radius", code: '<span class="property">border-radius</span>: <span class="unit">8</span><span class="value">px</span>;' },
+          { desc: "Box sizing", code: '<span class="property">box-sizing</span>: <span class="value">border-box</span>;' }
+        ]
+      },
+      {
+        name: "Typography",
+        icon: "typ",
+        snippets: [
+          { desc: "Font family", code: '<span class="property">font-family</span>: <span class="value">"Inter", sans-serif</span>;' },
+          { desc: "Font size", code: '<span class="property">font-size</span>: <span class="unit">16</span><span class="value">px</span> | <span class="unit">1</span><span class="value">rem</span>;' },
+          { desc: "Font weight", code: '<span class="property">font-weight</span>: <span class="value">400</span> | bold;' },
+          { desc: "Line height", code: '<span class="property">line-height</span>: <span class="value">1.5</span>;' },
+          { desc: "Text align", code: '<span class="property">text-align</span>: <span class="value">center</span> | justify;' }
+        ]
+      },
+      {
+        name: "Positioning",
+        icon: "pos",
+        snippets: [
+          { desc: "Position types", code: '<span class="property">position</span>: <span class="value">relative</span> | absolute | fixed;' },
+          { desc: "Offset properties", code: '<span class="property">top</span>: <span class="unit">0</span>; <span class="property">left</span>: <span class="unit">0</span>;' },
+          { desc: "Z-index stacking", code: '<span class="property">z-index</span>: <span class="value">10</span>;' },
+          { desc: "Center with absolute", code: '<span class="property">inset</span>: <span class="unit">0</span>; <span class="property">margin</span>: <span class="value">auto</span>;' }
+        ]
+      },
+      {
+        name: "Colors & Backgrounds",
+        icon: "clr",
+        snippets: [
+          { desc: "Text color", code: '<span class="property">color</span>: <span class="value">#ffffff</span> | rgb(255, 0, 0);' },
+          { desc: "Background color", code: '<span class="property">background-color</span>: <span class="value">#1a1a1a</span>;' },
+          { desc: "Gradient", code: '<span class="property">background</span>: <span class="value">linear-gradient(45deg, #000, #fff)</span>;' },
+          { desc: "Background image", code: '<span class="property">background-image</span>: <span class="value">url("img.jpg")</span>;' },
+          { desc: "Background size", code: '<span class="property">background-size</span>: <span class="value">cover</span> | contain;' }
+        ]
+      },
+      {
+        name: "Transitions & Animation",
+        icon: "ani",
+        snippets: [
+          { desc: "Transition shorthand", code: '<span class="property">transition</span>: <span class="value">all 0.3s ease</span>;' },
+          { desc: "Transform", code: '<span class="property">transform</span>: <span class="value">translateX(10px)</span> rotate(5deg);' },
+          { desc: "Keyframes", code: '<span class="selector">@keyframes</span> <span class="value">name</span> { from { } to { } }' },
+          { desc: "Animation", code: '<span class="property">animation</span>: <span class="value">name 1s infinite</span>;' },
+          { desc: "Opacity", code: '<span class="property">opacity</span>: <span class="value">0.8</span>;' }
+        ]
+      },
+      {
+        name: "Responsive Design",
+        icon: "rsp",
+        snippets: [
+          { desc: "Media query", code: '<span class="selector">@media</span> (<span class="property">min-width</span>: <span class="unit">768</span><span class="value">px</span>) { }' },
+          { desc: "Max-width query", code: '<span class="selector">@media</span> (<span class="property">max-width</span>: <span class="unit">480</span><span class="value">px</span>) { }' },
+          { desc: "Container queries", code: '<span class="selector">@container</span> (<span class="property">min-width</span>: <span class="unit">300</span><span class="value">px</span>) { }' },
+          { desc: "Responsive images", code: '<span class="property">max-width</span>: <span class="value">100%</span>; <span class="property">height</span>: <span class="value">auto</span>;' }
+        ]
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      renderCheatSheet();
+      setupScrollObserver();
+      setupInteractions();
+    });
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      
+      const symbols = ['{ }', ': ;', 'px', 'rem', '%', 'flex', 'grid', 'auto', '1fr', '#fff', '0.5s', 'ease'];
+      
+      for (let i = 0; i < 18; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = (18 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    function renderCheatSheet() {
+      const grid = document.getElementById('categoryGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = cheatSheetData.map((category, index) => `
+        <article class="category-card" style="transition-delay: ${index * 0.08}s">
+          <div class="category-header">
+            <div class="category-icon mono">${category.icon}</div>
+            <h3 class="category-name">${category.name}</h3>
+          </div>
+          ${category.snippets.map(snippet => `
+            <div class="snippet">
+              <span class="snippet-description">${snippet.desc}</span>
+              ${snippet.code}
+            </div>
+          `).join('')}
+        </article>
+      `).join('');
+    }
+
+    function setupScrollObserver() {
+      const scrollProgress = document.getElementById('scrollProgress');
+      const navDots = document.querySelectorAll('.nav-dot');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+        if (scrollProgress) {
+          scrollProgress.style.width = progress + '%';
+        }
+
+        const currentSection = scrollTop > window.innerHeight * 0.5 ? 1 : 0;
+        navDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentSection);
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.category-card').forEach(card => {
+        observer.observe(card);
+      });
+    }
+
+    function setupInteractions() {
+      const swipeIndicator = document.getElementById('swipeIndicator');
+      if (swipeIndicator) {
+        swipeIndicator.addEventListener('click', () => {
+          document.getElementById('cheatsheet')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      document.querySelectorAll('.nav-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const section = dot.dataset.section;
+          document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          document.getElementById('cheatsheet')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      let touchStartY = 0;
+      
+      document.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const touchEndY = e.changedTouches[0].clientY;
+        const diff = touchStartY - touchEndY;
+        
+        if (diff > 50) {
+          document.getElementById('cheatsheet')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (diff < -50) {
+          document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
